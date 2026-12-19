@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>القاصة</title>
+<meta name="claude:search" content="قاصة توفير ذكية بأكثر من لغة. تختار العملة من 19 عملة، وتحدد تجمع كل يوم أو أسبوع أو شهر مع مبالغ من 250 إلى 10 مليون، وتتابع هدفك وإنجازاتك. فيها حركات سلسة لغاية 120 فريم، 24 خط، ألوان وثيمات، وصديق ذكي يجاوب أي سؤال ويترجم التطبيق لأي لغة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg0:#EAF2EF;--bg:#EAF2EF;--surface:#FFFFFF;--ink:#12303A;--muted:#5B7580;--line:#CFE0DB;--brand:#0E6B5C;--on:#fff;--brass:#B8861B;--brass-soft:#F3E7C6;--danger:#B3382C;--glass:#DCEBE6;--r:18px;--f:"Cairo",Tahoma,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@supports (color:color-mix(in srgb,red,blue)){:root{--bg:color-mix(in srgb,var(--brand) 7%,var(--bg0));--glass:color-mix(in srgb,var(--brand) 16%,var(--surface))}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg0:#0C1A20;--surface:#14262D;--ink:#E6F1EE;--muted:#8CA7AF;--line:#23404A;--brass:#E2B04A;--brass-soft:#3A3016;--danger:#F08072}}
+:root[data-theme="dark"]{color-scheme:dark;--bg0:#0C1A20;--surface:#14262D;--ink:#E6F1EE;--muted:#8CA7AF;--line:#23404A;--brass:#E2B04A;--brass-soft:#3A3016;--danger:#F08072}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.6}
+button,input,textarea{font-family:inherit}
+main{max-width:520px;margin:0 auto;padding:16px 16px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}
+h1{font-size:26px;font-weight:800;margin:0}
+.ib{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:calc(var(--r)*.7);width:44px;height:44px;font-size:20px;cursor:pointer}
+.curbtn{width:100%;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:var(--r);padding:10px 14px;cursor:pointer;font-size:17px;font-weight:600;text-align:start}
+.curbtn .fl{font-size:28px}.curbtn .cc{color:var(--muted);font-size:14px}.curbtn .ch{margin-inline-start:auto;color:var(--muted)}
+.jarwrap{display:flex;flex-direction:column;align-items:center;margin:16px 0 4px}
+.jarwrap svg{width:170px;height:auto;overflow:visible}
+.total{font-size:34px;font-weight:800}
+.sub{color:var(--muted);font-size:15px;text-align:center}
+.due{margin:8px auto 0;padding:4px 16px;border-radius:30px;font-weight:800;font-size:14px;text-align:center}
+.due.no{background:var(--brass-soft);color:var(--brass)}.due.ok{background:var(--glass);color:var(--brand)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
+.panel h2{font-size:17px;margin:0 0 10px;font-weight:800}
+.row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:15px}
+.row[hidden]{display:none}
+.mt{margin-top:10px}
+.bar{height:14px;background:var(--glass);border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .4s}
+.bar.done i{background:var(--brass)}
+.msg{font-weight:600;margin:4px 0 8px}
+.seg{display:flex;background:var(--glass);border-radius:calc(var(--r)*.8);padding:4px;gap:4px;margin:6px 0 12px;flex-wrap:wrap}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:600;padding:8px 6px;border-radius:calc(var(--r)*.6);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chips.nw{flex-wrap:nowrap}
+.chips button,.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-weight:600;padding:8px 14px;border-radius:calc(var(--r)*.7);cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--brand);background:var(--glass)}
+.big{width:100%;border:0;background:var(--brand);color:var(--on);font-size:18px;font-weight:800;padding:15px;border-radius:calc(var(--r)*.8);cursor:pointer}
+input,textarea{font-size:17px;font-weight:600;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:calc(var(--r)*.7);padding:10px 12px;width:100%}
+input[type=color]{padding:2px;height:44px;width:70px}
+label{font-size:14px;color:var(--muted);display:block;margin:10px 0 4px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:0}
+.hist .a{font-weight:800;min-width:110px;color:var(--brand)}
+.hist .d{color:var(--muted);font-size:13px;flex:1}
+.hist button{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer}
+.empty{color:var(--muted);text-align:center;padding:10px}
+.streak{background:var(--brass-soft);color:var(--brass);font-weight:800;border-radius:20px;padding:2px 12px;font-size:14px}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+.strip{display:flex;gap:6px;margin-top:8px;justify-content:center;flex-wrap:wrap}
+.strip i{width:16px;height:16px;border-radius:50%;background:var(--brand)}
+.strip i.m{background:transparent;border:2px solid var(--danger)}
+.strip i.f{background:var(--glass)}
+.strip i.t{background:transparent;border:2px dashed var(--brass)}
+.bd{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center}
+.bd div{font-size:12px;color:var(--muted);line-height:1.3}
+.bd span{display:block;font-size:30px}
+.bd .lk{opacity:.3;filter:grayscale(1)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sh{background:var(--surface);color:var(--ink);width:100%;max-width:520px;max-height:90%;overflow:auto;border-radius:var(--r) var(--r) 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.shh{display:flex;justify-content:space-between;align-items:center;font-size:19px;margin-bottom:10px}
+.shh button{border:0;background:var(--glass);color:var(--ink);border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cc2{display:flex;flex-direction:column;gap:2px;text-align:start;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:calc(var(--r)*.8);padding:10px 12px;cursor:pointer}
+.cc2[aria-pressed="true"]{border-color:var(--brand);background:var(--glass)}
+.cc2 .fl{font-size:26px}.cc2 b{font-size:15px}.cc2 small{color:var(--muted)}
+.sw{display:flex;gap:10px;margin:6px 0 12px;flex-wrap:wrap;align-items:center}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw button[aria-pressed="true"]{border-color:var(--ink)}
+.sl{font-weight:800;margin-top:14px}
+.bub{padding:10px 12px;border-radius:calc(var(--r)*.8);margin:8px 0;white-space:pre-wrap;font-size:15px}
+.bub.u{background:var(--glass);margin-inline-start:24px}.bub.a{background:var(--brass-soft);margin-inline-end:24px}
+.bub a{display:block;color:var(--brand);font-size:13px}
+.cm{max-height:42vh;overflow:auto}
+.sug{border:1px dashed var(--brand);border-radius:calc(var(--r)*.8);padding:10px 12px;margin-top:10px}
+.dng{color:var(--danger)!important;border-color:var(--danger)!important}
+.opt{margin:8px 0}.opt summary{cursor:pointer;font-weight:700}
+.cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg0);padding:10px 18px;border-radius:30px;font-weight:700;opacity:0;transition:.3s;z-index:40;pointer-events:none;max-width:90%;text-align:center}
+.toast.s{opacity:1;transform:translate(-50%,0)}
+.fps{position:fixed;inset-inline-start:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.7);color:#7CFFB2;font:700 12px monospace;padding:3px 8px;border-radius:8px;z-index:35}
+.fps[hidden]{display:none}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="top"><h1 id="ttl"></h1><button class="ib" id="setBtn" aria-label="Settings">⚙</button></div>
+<button class="curbtn" id="curBtn"><span class="fl" id="cFl"></span><span><span id="cNm"></span><br><span class="cc" id="cCd"></span></span><span class="ch">▾</span></button>
+
+<div class="jarwrap">
+<svg viewBox="0 0 120 150" aria-hidden="true">
+<defs><clipPath id="jc"><path d="M30 34h60c6 0 10 4 10 10v84c0 8-6 14-14 14H34c-8 0-14-6-14-14V44c0-6 4-10 10-10z"/></clipPath>
+<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop id="g1" offset="0"/><stop id="g2" offset=".4"/><stop id="g3" offset=".7"/><stop id="g4" offset="1"/></linearGradient></defs>
+<rect x="34" y="8" width="52" height="16" rx="5" fill="var(--brass)"/>
+<rect x="38" y="22" width="44" height="12" rx="3" fill="var(--brass)" opacity=".7"/>
+<path d="M30 34h60c6 0 10 4 10 10v84c0 8-6 14-14 14H34c-8 0-14-6-14-14V44c0-6 4-10 10-10z" fill="var(--glass)"/>
+<g clip-path="url(#jc)"><path id="wave" fill="url(#lg)"/></g>
+<path d="M30 34h60c6 0 10 4 10 10v84c0 8-6 14-14 14H34c-8 0-14-6-14-14V44c0-6 4-10 10-10z" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity=".6"/>
+<text id="pct" x="60" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)" stroke="var(--surface)" stroke-width=".6" paint-order="stroke">0%</text>
+<g id="coins"></g>
+</svg>
+<div class="total" id="total"></div>
+<div class="sub" id="ofgoal"></div>
+<div class="due" id="due"></div>
+</div>
+
+<section class="panel">
+<h2 id="hPer"></h2>
+<div class="row"><span id="lNeed"></span><b id="amtT"></b></div>
+<div class="row" id="rGoal" hidden><span id="lGoalReq"></span><b id="goalT"></b></div>
+<div class="row"><span id="lGot"></span><b id="perS"></b></div>
+<div class="bar" id="tbar"><i id="tfill"></i></div>
+<p class="msg" id="tmsg"></p>
+<button class="big" id="planDep"></button>
+<div class="row mt"><span id="lStreak"></span><span class="streak" id="streak">0</span></div>
+<div class="row" id="rMiss" hidden><span id="lMiss"></span></div>
+<div class="strip" id="strip"></div>
+</section>
+
+<section class="panel" id="aiP" hidden>
+<h2 id="hAi"></h2>
+<div class="chips"><button id="aiC"></button><button id="aiA"></button><button id="aiB"></button></div>
+<div id="sug"></div>
+</section>
+
+<section class="panel">
+<h2 id="hPlan"></h2>
+<div class="seg" id="freq"><button data-f="d"></button><button data-f="w"></button><button data-f="m"></button></div>
+<div id="lPick"></div>
+<div class="chips" id="presets"></div>
+<input id="planIn" inputmode="decimal" aria-label="plan">
+<label for="goalIn" id="lGoal"></label>
+<input id="goalIn" inputmode="decimal">
+<div id="gtr" hidden>
+<h2 class="mt" id="hTr"></h2>
+<div class="bar" id="gb"><i id="gf"></i></div>
+<p class="msg" id="gt"></p>
+<label for="dlIn" id="lDl"></label>
+<div class="chips nw"><input id="dlIn" inputmode="numeric" aria-label="n"><button class="btn" id="dlGo"></button></div>
+</div>
+<p class="hint" id="eta"></p>
+</section>
+
+<section class="panel"><h2 id="hBd"></h2><div class="bd" id="bd"></div></section>
+
+<section class="panel">
+<h2 id="hHist"></h2>
+<ul class="hist" id="hist"></ul>
+</section>
+</main>
+
+<div class="ov" id="sheet" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="shh"><b id="sT"></b><button id="sX" aria-label="Close">✕</button></div><div id="sB"></div></div></div>
+<canvas id="cv" class="cv"></canvas>
+<div id="toast" class="toast" role="status"></div>
+<div id="fps" class="fps" hidden>— FPS</div>
+
+<script>
+(function(){
+var KEY="qassa-v3";
+var C={IQD:["دينار عراقي","Iraqi dinar","د.ع",1000,0,"🇮🇶"],USD:["دولار أمريكي","US dollar","$",1,2,"🇺🇸"],EUR:["يورو","Euro","€",1,2,"🇪🇺"],GBP:["جنيه إسترليني","British pound","£",1,2,"🇬🇧"],
+SAR:["ريال سعودي","Saudi riyal","ر.س",5,2,"🇸🇦"],AED:["درهم إماراتي","UAE dirham","د.إ",5,2,"🇦🇪"],KWD:["دينار كويتي","Kuwaiti dinar","د.ك",1,3,"🇰🇼"],QAR:["ريال قطري","Qatari riyal","ر.ق",5,2,"🇶🇦"],
+JOD:["دينار أردني","Jordanian dinar","د.أ",1,3,"🇯🇴"],EGP:["جنيه مصري","Egyptian pound","ج.م",20,2,"🇪🇬"],TRY:["ليرة تركية","Turkish lira","₺",20,2,"🇹🇷"],MAD:["درهم مغربي","Moroccan dirham","د.م",10,2,"🇲🇦"],
+INR:["روبية هندية","Indian rupee","₹",40,2,"🇮🇳"],CNY:["يوان صيني","Chinese yuan","CN¥",5,2,"🇨🇳"],JPY:["ين ياباني","Japanese yen","¥",100,0,"🇯🇵"],RUB:["روبل روسي","Russian ruble","₽",100,2,"🇷🇺"],
+CAD:["دولار كندي","Canadian dollar","C$",1,2,"🇨🇦"],AUD:["دولار أسترالي","Australian dollar","A$",1,2,"🇦🇺"],CHF:["فرنك سويسري","Swiss franc","CHF",1,2,"🇨🇭"]};
+var AR={ttl:"قاصتي",cur:"اختار العملة",search:"ابحث عن عملة",ofg:"من هدف {0}",nog:"بدون هدف كلي (النسبة لمبلغ {0})",per:"مبلغ {0}",need:"المطلوب",goalreq:"المطلوب للهدف الكلي",got:"جمعت",done:"ممتاز! خلصت مبلغ {0} 🎉",left:"باقي {0} حتى تكمل مبلغ {1}",did:"حطيت {0} ✓",did2:"✓ تم! أضف زيادة {0}",due:"لازم تضيف {0} {1}",okd:"خلصت مبلغ {0} ✓",streak:"مرات متتالية حققت الهدف",missed:"فاتتك {0} مرات قبل",plan:"خطتي: أجمع على كيفي",f_d:"كل يوم",f_w:"كل أسبوع",f_m:"كل شهر",pick:"اختار مبلغ يناسب وضعك، أو اكتب مبلغ ثاني:",goal:"هدفي الكلي (اختياري)",ngp:"مثلاً 20000",track:"متابعة الهدف",tr:"جمعت {0} من {1} — باقي {2}",dl:"أريد أخلصه خلال كم {0}؟",calc:"احسب الخطة",eta:"بهذا المبلغ توصل الهدف بعد حوالي {0} {1} (متبقي {2})",eta0:"ضيف هدف إذا تريد تعرف متى توصله.",reach:"وصلت الهدف 🏆",hist:"السجل",empty:"ماكو حركات بعد. اضغط الزر الأخضر لما تحط مبلغ.",badges:"إنجازاتي",unl:"إنجاز جديد: {0} 🎉",b:{first:"أول خطوة",s3:"3 مرات",s7:"7 مرات",s14:"14 مرة",s30:"30 مرة",s100:"100 مرة",g25:"ربع الهدف",g50:"نص الهدف",g75:"ثلاثة أرباع",g100:"الهدف تحقق"},
+set:"الإعدادات",lang:"اللغة",langAny:"أي لغة بالعالم (ترجمة بالذكاء ✨)",langGo:"ترجم",langBusy:"جاري الترجمة…",langErr:"ما كدرت أترجم، جرب مرة ثانية.",thm:"ثيمات جاهزة",th:{classic:"كلاسيك",royal:"ملكي",neon:"نيون",ocean:"بحري",candy:"حلوى",pro:"رسمي"},theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",color:"اللون",liq:"سائل القنينة",lq:["لون الثيم","ذهب","قوس قزح"],font:"الخط",shape:"الشكل",sq:"حاد",rd:"ناعم",rr:"دائري",size:"حجم الكتابة",s:"صغير",m:"عادي",l:"كبير",dig:"الأرقام",latn:"1 2 3",arab:"١ ٢ ٣",sys:"النظام",fx:"الحركات",fxo:["بدون","خفيفة","كاملة"],fps:"سرعة الفريمات (حسب قوة جهازك)",fpsa:"تلقائي",meter:"عداد الفريمات",snd:"صوت وهزاز",on:"شغّال",off:"طافي",reset:"مسح كل البيانات",sure:"متأكد؟ اضغط مرة ثانية للمسح",
+ai:"صديقك الذكي",aiChat:"دردش",aiA:"حلل ادخاري",aiB:"اقترح خطة",aiQ:"اكتب أي شي تريد…",send:"ارسل",inc:"دخلك الشهري التقريبي (اختياري)",sug:"اقترح",apply:"طبّق الخطة",err:"ما كدرت أرد هسه، جرب بعد شوية.",aiOpt:"خيارات الصديق",tone:"الشخصية",tn:{friend:"صديقك",coach:"مدرب",fun:"مجنون",poet:"شاعر",teacher:"معلّم",blunt:"صريح"},len:"طول الجواب",ll:["قصير","متوسط","طويل"],pow:"قوة التفكير",pw:["عادي","قوي"],share:"يشوف بيانات قاصتي",web:"بحث بالإنترنت",dia:"لغة الجواب",dl2:{auto:"مثل لغتي",msa:"فصحى",gulf:"خليجي",eg:"مصري",lev:"شامي",en:"English"},clear:"مسح المحادثة",hello:"هلا بيك! أنا صديقك، اسألني أي شي 💛",qa:"حلل ادخاري وقلي شنو زين وشنو أطور.",q:["شلون أبدأ أوفر وراتبي قليل؟","اعطيني تحدي توفير لمدة 30 يوم","اشرحلي التضخم ببساطة","اعطيني حافز حتى ما أتوقف","احجيلي نكتة تضحكني"],
+fn:{d:"اليوم",w:"هذا الأسبوع",m:"هذا الشهر"},fa:{d:"يومي",w:"أسبوعي",m:"شهري"},fu:{d:"يوم",w:"أسبوع",m:"شهر"},ln:"Arabic",rtl:true};
+var EN={ttl:"My Piggy Bank",cur:"Choose currency",search:"Search currency",ofg:"of goal {0}",nog:"No overall goal (% of {0} amount)",per:"{0} amount",need:"Required",goalreq:"Required for the goal",got:"Saved",done:"Great! {0} target done 🎉",left:"{0} left to finish {1}",did:"I saved {0} ✓",did2:"✓ Done! Add extra {0}",due:"You must add {0} {1}",okd:"{0} target done ✓",streak:"Periods in a row you hit your goal",missed:"You missed {0} before",plan:"My plan: save my way",f_d:"Every day",f_w:"Every week",f_m:"Every month",pick:"Pick an amount that fits you, or type your own:",goal:"My total goal (optional)",ngp:"e.g. 20000",track:"Goal tracker",tr:"Saved {0} of {1} — {2} left",dl:"In how many {0} do I want to finish?",calc:"Calculate plan",eta:"At this pace you’ll reach your goal in about {0} {1} ({2} left)",eta0:"Add a goal to see when you’ll reach it.",reach:"Goal reached 🏆",hist:"History",empty:"No entries yet. Tap the big button when you save.",badges:"My achievements",unl:"New achievement: {0} 🎉",b:{first:"First step",s3:"3 in a row",s7:"7 in a row",s14:"14 in a row",s30:"30 in a row",s100:"100 in a row",g25:"Quarter way",g50:"Halfway",g75:"Three quarters",g100:"Goal done"},
+set:"Settings",lang:"Language",langAny:"Any language in the world (AI translation ✨)",langGo:"Translate",langBusy:"Translating…",langErr:"Couldn’t translate, try again.",thm:"Ready themes",th:{classic:"Classic",royal:"Royal",neon:"Neon",ocean:"Ocean",candy:"Candy",pro:"Pro"},theme:"Appearance",auto:"Auto",light:"Light",dark:"Dark",color:"Color",liq:"Jar liquid",lq:["Theme color","Gold","Rainbow"],font:"Font",shape:"Shape",sq:"Sharp",rd:"Soft",rr:"Round",size:"Text size",s:"Small",m:"Normal",l:"Large",dig:"Digits",latn:"1 2 3",arab:"١ ٢ ٣",sys:"System",fx:"Animations",fxo:["Off","Light","Full"],fps:"Frame rate (by your device power)",fpsa:"Auto",meter:"FPS counter",snd:"Sound & haptics",on:"On",off:"Off",reset:"Erase all data",sure:"Sure? Tap again to erase",
+ai:"Your smart friend",aiChat:"Chat",aiA:"Analyze my savings",aiB:"Suggest a plan",aiQ:"Type anything…",send:"Send",inc:"Approx. monthly income (optional)",sug:"Suggest",apply:"Apply plan",err:"I couldn’t answer right now. Try again soon.",aiOpt:"Friend options",tone:"Personality",tn:{friend:"Friend",coach:"Coach",fun:"Wild",poet:"Poet",teacher:"Teacher",blunt:"Blunt"},len:"Answer length",ll:["Short","Medium","Long"],pow:"Thinking power",pw:["Normal","Strong"],share:"Sees my piggy bank data",web:"Web search",dia:"Answer language",dl2:{auto:"Same as mine",msa:"Standard Arabic",gulf:"Gulf",eg:"Egyptian",lev:"Levantine",en:"English"},clear:"Clear chat",hello:"Hey! I’m your friend, ask me anything 💛",qa:"Analyze my savings: what is going well and what can I improve?",q:["How do I start saving on a low income?","Give me a 30-day saving challenge","Explain inflation simply","Motivate me so I don’t quit","Tell me a joke"],
+fn:{d:"today",w:"this week",m:"this month"},fa:{d:"Daily",w:"Weekly",m:"Monthly"},fu:{d:"day(s)",w:"week(s)",m:"month(s)"},ln:"English",rtl:false};
+var ACC=[["#0E6B5C","#3CC2A8"],["#2456C6","#6EA0FF"],["#6B3FA0","#B58CF0"],["#C2395B","#F0809E"],["#C4631A","#F2A25E"],["#3E4C59","#9FB3C8"],["#B8861B","#E2B04A"],["#007C91","#4DD0E1"],["#2E7D32","#7BD88F"],["#4338CA","#8B8DF8"],["#7B4A2A","#C99A72"],["#B0188A","#F07BD0"]];
+var FONTS=[["Cairo","wght@400;600;800"],["Tajawal","wght@400;700;800"],["Noto Kufi Arabic","wght@400;600;800"],["Amiri","wght@400;700"],["Almarai","wght@400;700;800"],["Changa","wght@400;600;800"],["El Messiri","wght@400;600;700"],["IBM Plex Sans Arabic","wght@400;600;700"],["Readex Pro","wght@400;600;700"],["Mada","wght@400;600;900"],["Reem Kufi","wght@400;600;700"],["Harmattan","wght@400;700"],["Marhey","wght@400;600;700"],["Lemonada","wght@400;600;700"],["Aref Ruqaa","wght@400;700"],["Scheherazade New","wght@400;700"],["Lalezar",""],["Rakkas",""],["Katibeh",""],["Poppins","wght@400;600;800"],["Space Grotesk","wght@400;600;700"],["Playfair Display","wght@400;700;800"],["Fredoka","wght@400;600;700"],["system",""]];
+var PRE=[["classic","🏺",{theme:"auto",ac:0,cc:"",font:"Cairo",shape:1,liq:0}],["royal","👑",{theme:"dark",ac:6,cc:"",font:"Amiri",shape:1,liq:1}],["neon","🌃",{theme:"dark",ac:7,cc:"",font:"Changa",shape:2,liq:2}],["ocean","🌊",{theme:"light",ac:1,cc:"",font:"Almarai",shape:2,liq:0}],["candy","🍬",{theme:"light",ac:3,cc:"",font:"Marhey",shape:2,liq:2}],["pro","💼",{theme:"light",ac:5,cc:"",font:"IBM Plex Sans Arabic",shape:0,liq:0}]];
+var BD=[["first","🌱"],["s3","🔥"],["s7","⚡"],["s14","🚀"],["s30","👑"],["s100","💎"],["g25","🥉"],["g50","🥈"],["g75","🥇"],["g100","🏆"]];
+var MULT=[.25,.5,1,2,5,10,25,50,100,250,500,1000,5000,10000];
+var LANGS=["کوردی سۆرانی","Türkçe","فارسی","Français","Español","Deutsch","اردو","हिन्दी","中文","Русский","Português","Italiano"];
+var LQ=[null,["#F8E08E","#E2B04A","#C8921E","#9A6B10"],["#FF5F6D","#FFC371","#5EE7A5","#4D9DFF"]];
+var RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var P0={lang:"ar",theme:"auto",ac:0,cc:"",font:"Cairo",shape:1,size:1,dig:"latn",liq:0,fx:RED?0:2,fps:0,meter:0,snd:1,ai:{tone:"friend",len:1,pow:1,share:1,web:0,dia:"auto"}};
+var S;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
+if(!S||!S.acc)S={cur:"IQD",acc:{},p:{}};
+S.tr=S.tr||{};
+var P=S.p=Object.assign({},P0,S.p||{});P.ai=Object.assign({},P0.ai,P.ai||{});
+if(typeof P.font!=="string")P.font=["Cairo","Tajawal","Noto Kufi Arabic","Amiri","system"][P.font]||"Cairo";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function D(){return P.lang==="ar"?AR:P.lang==="en"?EN:Object.assign({},EN,S.tr[P.lang]||{})}
+function t(k){var s=D()[k];if(typeof s!=="string")return k;for(var i=1;i<arguments.length;i++)s=s.replace("{"+(i-1)+"}",arguments[i]);return s}
+function isRTL(){return P.lang==="ar"||!!(S.tr[P.lang]&&S.tr[P.lang].rtl===true)}
+function h(tag,o,kids){var e=document.createElement(tag);for(var k in (o||{})){if(k==="t")e.textContent=o[k];else if(k.slice(0,2)==="on")e[k]=o[k];else e.setAttribute(k,o[k])}(kids||[]).forEach(function(c){e.appendChild(c)});return e}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dn(s){var p=s.split("-");return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5)}
+function key(s,f){var n=dn(s);if(f==="d")return n;if(f==="w")return n-((n+5)%7);var p=s.split("-");return +p[0]*12+ +p[1]-1}
+function prev(k,f){return f==="w"?k-7:k-1}
+function A(c){c=c||S.cur;if(!S.acc[c])S.acc[c]={f:"d",amt:C[c][3],goal:0,tx:[],since:today()};var a=S.acc[c];if(!a.since)a.since=today();return a}
+function sum(a){return a.tx.reduce(function(s,x){return s+x.a},0)}
+function fmt(n,c){c=c||S.cur;return (+n).toLocaleString(P.dig==="arab"?"ar-EG":"en-US",{maximumFractionDigits:C[c][4]})+" "+(P.lang==="ar"?C[c][2]:c)}
+function parse(s){return parseFloat(String(s).replace(/[,\s٬]/g,"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}))}
+function net(a,k){return a.tx.reduce(function(s,x){return key(x.d,a.f)===k?s+x.a:s},0)}
+function cname(c){return P.lang==="ar"?C[c][0]:C[c][1]}
+function stk(a){var k=key(today(),a.f),n=0;if(net(a,k)<a.amt)k=prev(k,a.f);while(a.amt>0&&net(a,k)>=a.amt&&n<3650){n++;k=prev(k,a.f)}return n}
+function missed(a){var k=prev(key(today(),a.f),a.f),sk=key(a.since,a.f),n=0,g=0;while(k>=sk&&g<400){if(net(a,k)<a.amt)n++;k=prev(k,a.f);g++}return n}
+function earned(a){var e=[],tot=sum(a),b=Math.max(a.best||0,stk(a));a.best=b;if(a.tx.length)e.push("first");[3,7,14,30,100].forEach(function(n){if(b>=n)e.push("s"+n)});[25,50,75,100].forEach(function(p){if(a.goal>0&&tot/a.goal*100>=p)e.push("g"+p)});return e}
+// look
+var mq=matchMedia("(prefers-color-scheme: dark)"),brandNow="#0E6B5C",loaded={};
+function onc(hex){var n=parseInt(hex.slice(1),16);return (.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))>150?"#06231D":"#fff"}
+function loadFont(n){if(n==="system"||loaded[n])return;loaded[n]=1;var f=FONTS.filter(function(x){return x[0]===n})[0];if(!f)return;
+var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+n.replace(/ /g,"+")+(f[1]?":"+f[1]:"")+"&display=swap";document.head.appendChild(l)}
+function look(){var r=document.documentElement,dk=P.theme==="dark"||(P.theme==="auto"&&mq.matches);
+if(P.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",P.theme);
+brandNow=P.cc||ACC[P.ac][dk?1:0];
+r.style.setProperty("--brand",brandNow);r.style.setProperty("--on",onc(brandNow));
+r.style.setProperty("--r",[4,18,30][P.shape]+"px");
+loadFont(P.font);
+r.style.setProperty("--f",P.font==="system"?'Tahoma,"Segoe UI",sans-serif':'"'+P.font+'",Tahoma,sans-serif');
+$("app").style.zoom=[.92,1,1.12][P.size];
+["g1","g2","g3","g4"].forEach(function(id,i){var e=$(id);e.style.stopColor=LQ[P.liq]?LQ[P.liq][i]:brandNow;e.style.stopOpacity=LQ[P.liq]?1:(i===0?.75:1)});
+r.lang=P.lang==="ar"?"ar":P.lang==="en"?"en":"";r.dir=isRTL()?"rtl":"ltr";
+$("fps").hidden=!P.meter}
+if(mq.addEventListener)mq.addEventListener("change",look);
+// toast, sound
+var tt=0;function toast(m){var e=$("toast");e.textContent=m;e.classList.add("s");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("s")},2600)}
+var AC;function beep(){try{if(navigator.vibrate)navigator.vibrate(25)}catch(e){}if(!P.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type="triangle";o.frequency.setValueAtTime(880,n);o.frequency.exponentialRampToValueAtTime(1760,n+.08);g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.35);o.connect(g);g.connect(AC.destination);o.start();o.stop(n+.36)}catch(e){}}
+// animation engine (runs at the screen refresh rate, up to 120fps; adapts to device power)
+var raf=0,last=0,T0=0,fc=0,ft=0,low=0,bump=0,coins=[],conf=[],cvDirty=false,shown=0,tgtPct=0,shownTot=0,tgtTot=0,lastTxt="";
+var q=Math.max(.35,Math.min(1,(navigator.hardwareConcurrency||8)/8)*((navigator.deviceMemory||8)<=2?.6:1));
+var W=$("wave"),CG=$("coins"),cv=$("cv"),cx=cv.getContext("2d");
+function rs(){var d=Math.min(window.devicePixelRatio||1,q>.5?2:1);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+function lvlY(){return 142-shown/100*104}
+function drawWave(T){if(shown<.3){W.setAttribute("d","");return}var y=lvlY(),A=P.fx?2.2*q+bump:0,s=q<.5?12:6,d="";
+for(var x=0;x<=120;x+=s){var v=(y+A*Math.sin(x*.09+T*2.2)+A*.45*Math.sin(x*.17-T*1.6)).toFixed(2);d+=(x?" L":"M")+x+","+v}
+W.setAttribute("d",d+" L120,150 L0,150Z")}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function spawnCoins(n){if(!P.fx)return;n=Math.max(2,Math.round(n*q));for(var i=0;i<n;i++)coins.push({x:60+rnd(-16,16),y:-4,vx:rnd(-8,8),vy:rnd(20,90),w:i*.07,e:null})}
+function celebrate(n){if(!P.fx)return;n=Math.round((n||(P.fx===2?130:50))*q);var cols=[brandNow,"#FFC371","#FF5F6D","#5EE7A5","#4D9DFF","#B58CF0"];
+for(var i=0;i<n;i++)conf.push({x:innerWidth/2+rnd(-40,40),y:innerHeight*.4,vx:rnd(-380,380),vy:rnd(-820,-250),r:rnd(0,6.3),vr:rnd(-8,8),s:rnd(6,11),c:cols[i%cols.length],l:rnd(1.6,2.8)})}
+function tick(dt){
+var k=1-Math.pow(.0008,dt);
+shown+=(tgtPct-shown)*k;if(Math.abs(tgtPct-shown)<.05)shown=tgtPct;
+shownTot+=(tgtTot-shownTot)*k;if(Math.abs(tgtTot-shownTot)<.001*Math.max(1,Math.abs(tgtTot)))shownTot=tgtTot;
+var s=fmt(shownTot);if(s!==lastTxt){lastTxt=s;$("total").textContent=s;$("pct").textContent=Math.floor(shown)+"%"}
+bump=Math.max(0,bump-dt*5);drawWave(T0);
+for(var i=coins.length-1;i>=0;i--){var o=coins[i];if(o.w>0){o.w-=dt;continue}
+if(!o.e){o.e=document.createElementNS("http://www.w3.org/2000/svg","circle");o.e.setAttribute("r","5");o.e.setAttribute("fill","#F2C14E");o.e.setAttribute("stroke","#9A6B10");o.e.setAttribute("stroke-width","1.2");CG.appendChild(o.e)}
+o.vy+=620*dt;o.y+=o.vy*dt;o.x+=o.vx*dt;o.e.setAttribute("cx",o.x.toFixed(1));o.e.setAttribute("cy",o.y.toFixed(1));
+if(o.y>=lvlY()-2){bump=Math.min(2.5,bump+.7);o.e.remove();coins.splice(i,1)}}
+if(conf.length||cvDirty){cx.clearRect(0,0,innerWidth,innerHeight);cvDirty=false;
+for(var j=conf.length-1;j>=0;j--){var p=conf[j];p.vy+=900*dt;p.vx*=Math.pow(.35,dt);p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;p.l-=dt;
+if(p.l<=0||p.y>innerHeight+20){conf.splice(j,1);continue}
+cx.save();cx.globalAlpha=Math.min(1,p.l);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore()}
+if(conf.length)cvDirty=true}}
+function frame(now){raf=requestAnimationFrame(frame);
+var iv=P.fps?1000/P.fps-2:0;if(last&&iv&&now-last<iv)return;
+var dt=last?Math.min((now-last)/1000,.05):.016;last=now;T0+=dt;tick(dt);
+fc++;if(!ft)ft=now;if(now-ft>=500){var f=Math.round(fc*1000/(now-ft));fc=0;ft=now;
+if(P.meter)$("fps").textContent=f+" FPS"+(P.fps?"":" · auto");
+if(!P.fps){low=f<40?low+1:0;if(low>=3&&q>.35){q=Math.max(.35,q*.6);low=0;rs()}}}}
+function startLoop(){if(raf||!P.fx||document.hidden)return;last=0;ft=0;raf=requestAnimationFrame(frame)}
+function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=0}
+document.addEventListener("visibilitychange",function(){if(document.hidden)stopLoop();else startLoop()});
+addEventListener("resize",rs);
+// sheet + widgets
+function openSheet(title,build){var sc=$("sheet").hidden?0:$("sB").parentNode.scrollTop;$("sT").textContent=title;$("sB").innerHTML="";build($("sB"));$("sheet").hidden=false;$("sB").parentNode.scrollTop=sc}
+function closeSheet(){$("sheet").hidden=true}
+$("sX").onclick=closeSheet;$("sheet").onclick=function(e){if(e.target===this)closeSheet()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+function press(box,b){[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true")}
+function seg(opts,cur,fn){var d=h("div",{class:"seg"});opts.forEach(function(o){var b=h("button",{t:o[1],"aria-pressed":String(o[0]===cur)});b.onclick=function(){press(d,b);fn(o[0])};d.appendChild(b)});return d}
+function curSheet(){openSheet(t("cur"),function(b){
+var qi=h("input",{placeholder:t("search"),"aria-label":t("search")}),g=h("div",{class:"grid"});b.appendChild(qi);b.appendChild(g);
+function fill(){g.innerHTML="";var s=qi.value.trim().toLowerCase();
+Object.keys(C).filter(function(c){return !s||(c+C[c][0]+C[c][1]).toLowerCase().indexOf(s)>-1}).forEach(function(c){
+var tot=S.acc[c]?sum(S.acc[c]):0;
+g.appendChild(h("button",{class:"cc2","aria-pressed":String(c===S.cur),onclick:function(){S.cur=c;save();closeSheet();render(true)}},[h("span",{class:"fl",t:C[c][5]}),h("b",{t:cname(c)}),h("small",{t:c+(tot?" · "+fmt(tot,c):"")})]))})}
+qi.oninput=fill;fill()})}
+function apply(){save();look();render()}
+function translate(name,btn){if(!SM){toast(t("err"));return}name=String(name).trim();if(!name)return;
+if(S.tr[name]){P.lang=name;apply();setSheet();return}
+var old=btn.textContent;btn.textContent=t("langBusy");btn.disabled=true;
+SM.json("Translate every string value in this JSON (UI texts of a savings app) into "+name+". Keep the same keys and structure, keep {0} {1} {2} placeholders, emojis and numbers exactly. Set \"ln\" to the English name of the language. Set \"rtl\" to true if the language is written right-to-left, otherwise false. Return ONLY the JSON.\n"+JSON.stringify(EN),{modelTier:"default"}).then(function(r){if(!r||typeof r.ttl!=="string")throw 0;S.tr[name]=r;P.lang=name;apply();setSheet()}).catch(function(){btn.textContent=old;btn.disabled=false;toast(t("langErr"))})}
+function setSheet(){openSheet(t("set"),function(b){
+function sec(k,node){b.appendChild(h("div",{class:"sl",t:t(k)}));b.appendChild(node)}
+function ch(k,v){P[k]=v;apply()}
+// language
+var lg=[["ar","العربية"],["en","English"]].concat(Object.keys(S.tr).map(function(k){return [k,k]}));
+sec("lang",seg(lg,P.lang,function(v){P.lang=v;apply();setSheet()}));
+b.appendChild(h("div",{class:"hint",t:t("langAny")}));
+var lc=h("div",{class:"chips"});LANGS.forEach(function(n){var bt=h("button",{t:n});bt.onclick=function(){translate(n,bt)};lc.appendChild(bt)});b.appendChild(lc);
+var li=h("input",{placeholder:"Bahasa, ไทย, Swahili…","aria-label":t("langAny")}),lb=h("button",{class:"btn",t:t("langGo")});lb.onclick=function(){translate(li.value,lb)};
+b.appendChild(h("div",{class:"chips nw"},[li,lb]));
+// themes
+var th=h("div",{class:"chips"});PRE.forEach(function(p){th.appendChild(h("button",{t:p[1]+" "+t("th")[p[0]],onclick:function(){Object.assign(P,p[2]);apply();setSheet()}}))});sec("thm",th);
+sec("theme",seg([["auto",t("auto")],["light",t("light")],["dark",t("dark")]],P.theme,function(v){ch("theme",v)}));
+// color
+var sw=h("div",{class:"sw"});
+ACC.forEach(function(c,i){var bt=h("button",{"aria-pressed":String(!P.cc&&i===P.ac),"aria-label":"color "+(i+1)});bt.style.background=c[0];bt.onclick=function(){press(sw,bt);P.cc="";P.ac=i;apply()};sw.appendChild(bt)});
+var cp=h("input",{type:"color","aria-label":"custom color",value:P.cc||ACC[P.ac][0]});cp.oninput=function(){P.cc=this.value;[].forEach.call(sw.children,function(x){if(x.tagName==="BUTTON")x.setAttribute("aria-pressed","false")});apply()};sw.appendChild(cp);sec("color",sw);
+sec("liq",seg(t("lq")&&D().lq.map(function(x,i){return [i,x]}),P.liq,function(v){ch("liq",v)}));
+// font
+var fb=h("div",{class:"chips"});FONTS.forEach(function(f){loadFont(f[0]);var bt=h("button",{t:f[0]==="system"?t("sys"):f[0],"aria-pressed":String(f[0]===P.font)});if(f[0]!=="system")bt.style.fontFamily='"'+f[0]+'",sans-serif';bt.onclick=function(){press(fb,bt);ch("font",f[0])};fb.appendChild(bt)});sec("font",fb);
+sec("shape",seg([[0,t("sq")],[1,t("rd")],[2,t("rr")]],P.shape,function(v){ch("shape",v)}));
+sec("size",seg([[0,t("s")],[1,t("m")],[2,t("l")]],P.size,function(v){ch("size",v)}));
+sec("dig",seg([["latn",t("latn")],["arab",t("arab")]],P.dig,function(v){ch("dig",v);render(true)}));
+sec("fx",seg(D().fxo.map(function(x,i){return [i,x]}),P.fx,function(v){P.fx=v;apply();if(!v)stopLoop()}));
+sec("fps",seg([[0,t("fpsa")],[30,"30"],[60,"60"],[90,"90"],[120,"120"]],P.fps,function(v){ch("fps",v)}));
+sec("meter",seg([[1,t("on")],[0,t("off")]],P.meter,function(v){ch("meter",v)}));
+sec("snd",seg([[1,t("on")],[0,t("off")]],P.snd,function(v){ch("snd",v)}));
+var armed=false,rb=h("button",{class:"btn dng mt",t:t("reset")});
+rb.onclick=function(){if(!armed){armed=true;rb.textContent=t("sure");return}try{localStorage.removeItem(KEY)}catch(e){}S={cur:"IQD",acc:{},p:P,tr:S.tr};save();closeSheet();render(true)};b.appendChild(rb)})}
+// render
+function render(snap){
+var c=S.cur,a=A(),u=C[c][3],T=D(),tot=sum(a),ck=key(today(),a.f),ps=Math.max(0,net(a,ck)),pp=a.amt>0?Math.min(100,ps/a.amt*100):0;
+var pct=a.goal>0?Math.max(0,Math.min(100,tot/a.goal*100)):pp;
+document.title=t("ttl");$("ttl").textContent=t("ttl");
+$("cFl").textContent=C[c][5];$("cNm").textContent=cname(c);$("cCd").textContent=c+" · "+C[c][2];
+tgtPct=pct;tgtTot=tot;if(snap||!P.fx||!raf){shown=pct;shownTot=tot}
+lastTxt=fmt(shownTot);$("total").textContent=lastTxt;$("pct").textContent=Math.floor(shown)+"%";drawWave(T0);
+$("ofgoal").textContent=a.goal>0?t("ofg",fmt(a.goal)):t("nog",T.fa[a.f]);
+$("hPer").textContent=t("per",T.fa[a.f]);$("lNeed").textContent=t("need");$("lGot").textContent=t("got");
+$("amtT").textContent=fmt(a.amt);$("perS").textContent=fmt(ps);
+$("rGoal").hidden=!(a.goal>0);$("lGoalReq").textContent=t("goalreq");$("goalT").textContent=fmt(a.goal);
+$("tfill").style.width=pp+"%";$("tbar").className="bar"+(pp>=100?" done":"");
+var dn2=pp>=100,dd=$("due");dd.className="due "+(dn2?"ok":"no");dd.textContent=dn2?t("okd",T.fn[a.f]):t("due",fmt(a.amt-ps),T.fn[a.f]);
+$("tmsg").textContent=dn2?t("done",T.fn[a.f]):t("left",fmt(a.amt-ps),T.fn[a.f]);
+$("planDep").textContent=dn2?t("did2",fmt(a.amt)):t("did",fmt(a.amt-ps));
+var st=stk(a),ms=missed(a);$("streak").textContent=st.toLocaleString(P.dig==="arab"?"ar-EG":"en-US");$("lStreak").textContent=t("streak");
+$("rMiss").hidden=ms===0;$("lMiss").textContent=t("missed",ms);
+var strip=$("strip");strip.innerHTML="";var ks=[],kk=ck,sk=key(a.since,a.f);for(var i=0;i<14;i++){ks.push(kk);kk=prev(kk,a.f)}
+ks.reverse().forEach(function(k,i){var met=net(a,k)>=a.amt&&a.amt>0,cl=met?"":(k<sk?"f":(i===13?"t":"m"));strip.appendChild(h("i",{class:cl}))});
+$("hPlan").textContent=t("plan");$("lPick").textContent=t("pick");$("lGoal").textContent=t("goal");$("goalIn").placeholder=t("ngp");
+[].forEach.call($("freq").children,function(b){b.textContent=t("f_"+b.dataset.f);b.setAttribute("aria-pressed",String(b.dataset.f===a.f))});
+var pr=$("presets");pr.innerHTML="";var dc=C[c][4],pw=Math.pow(10,dc);
+MULT.forEach(function(m){var v=Math.round(u*m*pw)/pw;if(v<=0)return;pr.appendChild(h("button",{t:fmt(v),"aria-pressed":String(Math.abs(v-a.amt)<1e-9),onclick:function(){a.amt=v;a.since=today();save();render()}}))});
+if(document.activeElement!==$("planIn"))$("planIn").value=a.amt;
+if(document.activeElement!==$("goalIn"))$("goalIn").value=a.goal||"";
+var rem=a.goal-tot;$("gtr").hidden=!(a.goal>0);
+if(a.goal>0){$("hTr").textContent=t("track");$("gf").style.width=Math.min(100,Math.max(0,tot/a.goal*100))+"%";$("gb").className="bar"+(rem<=0?" done":"");
+$("gt").textContent=rem<=0?t("reach"):t("tr",fmt(tot),fmt(a.goal),fmt(rem));$("lDl").textContent=t("dl",T.fu[a.f]);$("dlGo").textContent=t("calc")}
+$("eta").textContent=a.goal>0?(rem<=0?t("reach"):t("eta",Math.ceil(rem/a.amt),T.fu[a.f],fmt(rem))):t("eta0");
+if(!a.badges)a.badges=earned(a);
+$("hBd").textContent=t("badges");var bd=$("bd");bd.innerHTML="";var ea=earned(a);
+BD.forEach(function(x){bd.appendChild(h("div",{class:ea.indexOf(x[0])<0?"lk":""},[h("span",{t:x[1]}),document.createTextNode(T.b[x[0]]||x[0])]))});
+$("hHist").textContent=t("hist");
+var ul=$("hist");ul.innerHTML="";
+if(!a.tx.length)ul.appendChild(h("li",{class:"empty",t:t("empty")}));
+a.tx.slice().reverse().slice(0,40).forEach(function(x){
+ul.appendChild(h("li",{},[h("span",{class:"a",t:"+"+fmt(x.a)}),h("span",{class:"d",t:x.d}),h("button",{t:"✕","aria-label":"✕",onclick:function(){a.tx=a.tx.filter(function(z){return z.id!==x.id});save();render()}})]))});
+$("hAi").textContent="✨ "+t("ai");$("aiC").textContent="💬 "+t("aiChat");$("aiA").textContent="📊 "+t("aiA");$("aiB").textContent="🎯 "+t("aiB");
+if(P.fx)startLoop();else stopLoop()}
+// actions
+function check(){var a=A(),e=earned(a),old=a.badges||[],nw=e.filter(function(x){return old.indexOf(x)<0});a.badges=old.concat(nw);if(nw.length){save();toast(t("unl",D().b[nw[nw.length-1]]));celebrate(P.fx===2?200:80)}}
+$("planDep").onclick=function(){var a=A(),ps=Math.max(0,net(a,key(today(),a.f))),was=ps>=a.amt,add=was?a.amt:a.amt-ps;
+a.tx.push({id:Date.now()+Math.random(),d:today(),a:add});save();spawnCoins(Math.min(14,Math.max(4,Math.round(add/a.amt*8))));beep();render();
+if(!was){celebrate();toast(t("done",D().fn[a.f]))}check()};
+[].forEach.call($("freq").children,function(b){b.onclick=function(){var a=A();a.f=b.dataset.f;a.since=today();save();render()}});
+$("planIn").oninput=function(){var v=parse(this.value);if(v>0){var a=A();a.amt=v;a.since=today();save();render()}};
+$("goalIn").oninput=function(){var v=parse(this.value);A().goal=v>0?v:0;save();render();check()};
+$("dlGo").onclick=function(){var n=parse($("dlIn").value),a=A(),c=S.cur;if(!(n>0))return;var rem=Math.max(0,a.goal-sum(a)),step=Math.max(C[c][3]/4,Math.pow(10,-C[c][4])),v=Math.ceil(rem/n/step)*step;if(v>0){a.amt=v;a.since=today();save();render()}};
+$("curBtn").onclick=curSheet;$("setBtn").onclick=setSheet;
+// AI friend
+var SM=null,WS=false,msgs=[],ctrl=null,busy=false;
+function ctx(){var a=A(),c=S.cur;return "User's piggy-bank data (JSON): "+JSON.stringify({currency:c,frequency:a.f,requiredPerPeriod:a.amt,totalGoal:a.goal||null,saved:sum(a),savedThisPeriod:Math.max(0,net(a,key(today(),a.f))),streak:stk(a),missedPeriods:missed(a),today:today(),lastEntries:a.tx.slice(-15).map(function(x){return [x.d,x.a]})})}
+function sysP(){var o=P.ai,TN={friend:"their warm, funny, loyal best friend who talks naturally",coach:"a serious motivating coach",fun:"a wild, playful, hilarious friend full of energy (still helpful)",poet:"a poetic friend who adds a touch of beautiful language",teacher:"a patient teacher who explains simply with examples",blunt:"a blunt, honest, very concise friend"},LN=["max 60 words","about 150 words","detailed and thorough"],DI={auto:"the same language the user writes in (if Arabic, use a friendly Iraqi dialect)",msa:"Modern Standard Arabic",gulf:"Gulf Arabic dialect",eg:"Egyptian Arabic dialect",lev:"Levantine Arabic dialect",en:"English"};
+return "You are the user's favorite friend and a brilliant assistant inside their savings app. Be "+TN[o.tone]+". Answer ANY question helpfully, honestly and completely (money, life, school, tech, health basics, jokes, anything) like a smart friend who truly cares; do not force savings talk when the question is about something else. For money advice stay general and practical (no specific investments). Length: "+LN[o.len]+". Reply in "+DI[o.dia]+". Short paragraphs, emojis sparingly."+(o.share?" "+ctx():"")}
+function addB(cls,x){var b=h("div",{class:"bub "+cls,t:x}),m=$("cm");if(m){m.appendChild(b);m.scrollTop=m.scrollHeight}return b}
+function send(qq){if(!SM||!qq||busy)return;busy=true;var o=P.ai;msgs.push({role:"user",content:qq});addB("u",qq);var bub=addB("a","…");
+var arr=msgs.slice(-12).map(function(m){return{role:m.role,content:m.content}});while(arr.length&&arr[0].role!=="user")arr.shift();
+arr[0]={role:"user",content:sysP()+"\n\n"+arr[0].content};
+if(ctrl)ctrl.abort();ctrl=new AbortController();
+var op={signal:ctrl.signal,cache:false,modelTier:o.pow===2?"complex":"default",onText:function(x){bub.textContent=x.text;var m=$("cm");if(m)m.scrollTop=m.scrollHeight}};
+if(o.web&&WS)op.webSearch=true;
+SM(arr,op).then(function(r){msgs.push({role:"assistant",content:r.text});bub.textContent=r.text;
+(r.sources||[]).slice(0,5).forEach(function(s){if(/^https:\/\//.test(s.url)){var a=h("a",{href:s.url,target:"_blank",rel:"noopener noreferrer",t:"🔗 "+(s.title||s.url)});bub.appendChild(a)}})}).catch(function(e){if(e&&e.name==="AbortError")return;msgs.pop();bub.textContent=t("err")}).then(function(){busy=false})}
+function chatSheet(){openSheet("💬 "+t("ai"),function(b){var o=P.ai;
+var det=h("details",{class:"opt"},[h("summary",{t:"⚙ "+t("aiOpt")})]);
+function opt(k,node){det.appendChild(h("div",{class:"sl",t:t(k)}));det.appendChild(node)}
+var D2=D();
+opt("tone",seg(Object.keys(D2.tn).map(function(k){return [k,D2.tn[k]]}),o.tone,function(v){o.tone=v;save()}));
+opt("len",seg(D2.ll.map(function(x,i){return [i,x]}),o.len,function(v){o.len=v;save()}));
+opt("pow",seg(D2.pw.map(function(x,i){return [i+1,x]}),o.pow,function(v){o.pow=v;save()}));
+opt("dia",seg(Object.keys(D2.dl2).map(function(k){return [k,D2.dl2[k]]}),o.dia,function(v){o.dia=v;save()}));
+opt("share",seg([[1,t("on")],[0,t("off")]],o.share,function(v){o.share=v;save()}));
+if(WS)opt("web",seg([[1,t("on")],[0,t("off")]],o.web,function(v){o.web=v;save()}));
+var clr=h("button",{class:"btn mt",t:t("clear")});clr.onclick=function(){msgs=[];$("cm").innerHTML="";addB("a",t("hello"))};det.appendChild(clr);
+b.appendChild(det);
+var cm=h("div",{class:"cm",id:"cm"});b.appendChild(cm);
+if(!msgs.length)addB("a",t("hello"));msgs.forEach(function(m){addB(m.role==="user"?"u":"a",m.content)});
+var qc=h("div",{class:"chips"});D2.q.forEach(function(x){qc.appendChild(h("button",{t:x,onclick:function(){send(x)}}))});b.appendChild(qc);
+var inp=h("input",{placeholder:t("aiQ"),"aria-label":t("aiQ")}),go=h("button",{class:"btn",t:t("send")});
+function fire(){var v=inp.value.trim();inp.value="";send(v)}go.onclick=fire;inp.onkeydown=function(e){if(e.key==="Enter")fire()};
+b.appendChild(h("div",{class:"chips nw"},[inp,go]))})}
+$("aiC").onclick=chatSheet;
+$("aiA").onclick=function(){chatSheet();send(t("qa"))};
+$("aiB").onclick=function(){var d=$("sug");d.innerHTML="";var inc=h("input",{inputmode:"decimal",placeholder:t("inc"),"aria-label":t("inc")}),go=h("button",{class:"btn mt",t:t("sug")});
+var box=h("div",{class:"sug"},[inc,go]);d.appendChild(box);
+go.onclick=function(){var c=S.cur,v=parse(inc.value),out=h("p",{class:"hint",t:"…"});box.appendChild(out);
+var pr='You are a savings coach. Reply in '+D().ln+' for the "why" text. Return ONLY JSON: {"freq":"d"|"w"|"m","amount":number,"goal":number,"why":string (max 25 words)}. Suggest a realistic savings plan in '+c+' (a small unit of this currency is '+C[c][3]+'). Monthly income: '+(v>0?v:"unknown")+'. Saving 5-20% of income is realistic; if unknown, start small near the unit. Goal is about 6-12 periods of saving.';
+SM.json(pr,{cache:false}).then(function(r){if(!r||["d","w","m"].indexOf(r.freq)<0||!(r.amount>0))throw 0;
+out.textContent=String(r.why||"")+" — "+t("f_"+r.freq)+": "+fmt(r.amount)+(r.goal>0?" → "+fmt(r.goal):"");
+box.appendChild(h("button",{class:"big mt",t:t("apply"),onclick:function(){var a=A();a.f=r.freq;a.amt=+r.amount;a.goal=r.goal>0?+r.goal:0;a.since=today();save();d.innerHTML="";render()}}))}).catch(function(){out.textContent=t("err")})}};
+try{if(window.claude&&claude.use)claude.use("sample").then(function(s){if(s){SM=s;$("aiP").hidden=false;try{s.limits().then(function(l){WS=!!(l&&l.webSearch)}).catch(function(){})}catch(e){}}}).catch(function(){})}catch(e){}
+look();rs();render(true);
+})();
+</script>
+
+<style>
+/* قاصتي — الإضافات */
+#qWelcome{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 25%,#285f56,#092a2b 72%);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:auto}
+#qWelcome[hidden]{display:none}
+.qwelcome-inner{width:min(460px,100%);padding:24px 18px}
+.qbrand{font-size:34px;font-weight:900;letter-spacing:.3px}
+.qtag{color:#d5eee5;margin:4px 0 18px}
+.qscene{height:210px;position:relative;margin:8px auto 20px;max-width:300px}
+.qjar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:112px;height:130px;border:4px solid #d8f1e9;border-radius:18px 18px 30px 30px;background:linear-gradient(180deg,#ffffff20,#45b69a55);overflow:hidden;box-shadow:0 0 35px #5be0b555}
+.qjar:before{content:"";position:absolute;top:-13px;left:20px;width:64px;height:16px;background:#d8f1e9;border-radius:7px}
+.qjar:after{content:"";position:absolute;bottom:0;left:0;right:0;height:42%;background:linear-gradient(#e8b84c,#b87a21);animation:qfill 3.5s ease-in-out infinite alternate}
+.qcoin{position:absolute;top:0;left:48%;font-size:30px;animation:qdrop 2s ease-in infinite}
+.qcoin.c2{left:25%;animation-delay:.7s}.qcoin.c3{left:70%;animation-delay:1.3s}
+@keyframes qdrop{0%{transform:translateY(0) rotate(0);opacity:0}20%{opacity:1}85%{transform:translateY(155px) rotate(300deg);opacity:1}100%{transform:translateY(165px);opacity:0}}
+@keyframes qfill{from{height:24%}to{height:57%}}
+.qstart{width:100%;border:0;border-radius:16px;padding:15px;background:#e8b84c;color:#18332e;font-weight:900;font-size:18px}
+.qgoogle{width:100%;margin-top:10px;border:1px solid #ffffff70;background:#ffffff12;color:white;border-radius:14px;padding:13px;font-weight:800;font-size:15px}
+.qfeature{margin-top:14px;text-align:right}
+.qfeature .panel{margin-top:12px}
+.qtwo{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.qtwo input,.qfeature input,.qfeature select{min-width:0}
+.qmini{font-size:13px;color:var(--muted)}
+.qgoal{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:var(--bg)}
+.qgoal .bar{margin-bottom:3px}
+.qchart{width:100%;height:180px;display:block}
+.qweek{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.qweek span{height:25px;border-radius:6px;background:var(--glass);display:grid;place-items:center;font-size:11px}
+.qweek span.on{background:var(--brand);color:white}
+.qaction{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;font-weight:700}
+.qshare{background:linear-gradient(135deg,#0e6b5c,#163d49);color:white;border-radius:18px;padding:20px;text-align:center}
+.qshare strong{font-size:26px;display:block}
+@media(prefers-reduced-motion:reduce){.qcoin,.qjar:after{animation:none}}
+</style>
+<div id="qWelcome">
+ <div class="qwelcome-inner">
+  <div style="font-size:42px">🏺✨</div>
+  <div class="qbrand">قاصتي</div>
+  <div class="qtag">خطوة اليوم، حلم بكرة</div>
+  <div class="qscene"><span class="qcoin">🪙</span><span class="qcoin c2">🪙</span><span class="qcoin c3">🪙</span><div class="qjar"></div></div>
+  <p style="font-size:15px;color:#e6f4ef">كل مبلغ صغير يقربك من حلم كبير.</p>
+  <button class="qstart" id="qEnter">ابدأ رحلتك في التوفير</button>
+  <button class="qgoogle" id="qGoogle">G　المتابعة باستخدام Google</button>
+  <div class="qmini" style="color:#c5ddd5;margin-top:10px">تسجيل Google يحتاج ربطاً آمناً بحساب المطوّر.</div>
+ </div>
+</div>
+<script>
+(function(){
+const $q=id=>document.getElementById(id);
+const key='qassa-extra-v1';
+let data={};try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+data.goals=data.goals||[];data.family=data.family||[];data.charity=Number(data.charity)||0;data.charityPct=Number(data.charityPct)||0;data.weekly=Number(data.weekly)||1000;data.weekIndex=Number(data.weekIndex)||0;data.rates=data.rates||{};
+const save=()=>localStorage.setItem(key,JSON.stringify(data));
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+const box=(title,inner)=>'<section class="panel qfeature"><h2>'+title+'</h2>'+inner+'</section>';
+function notice(s){if(typeof toast==='function')toast(s);else alert(s)}
+$q('qEnter').onclick=()=>{$q('qWelcome').hidden=true;};
+$q('qGoogle').onclick=()=>notice('زر Google جاهز كمكان في التصميم، لكن تسجيل الدخول الحقيقي يحتاج Client ID وخادماً آمناً لإكمال OAuth.');
+// أضف أقساماً قبل نهاية التطبيق
+const extra=document.createElement('div');extra.id='qExtra';
+extra.innerHTML=
+box('🏆 تحدي 52 أسبوعاً','<p class="qmini">ابدأ بمبلغ بسيط وزِده كل أسبوع. علّم الأسبوع بعد إكماله.</p><div class="qtwo"><div><label>مبلغ البداية</label><input id="qWeekly" type="number" min="0"></div><div><label>الأسبوع الحالي</label><input id="qWeek" type="number" min="1" max="52"></div></div><div class="qweek" id="qWeeks"></div><button class="big mt" id="qWeekDone">أنهيت هذا الأسبوع ✓</button><p class="qmini" id="qWeekTotal"></p>')+
+box('🎯 أهدافي المتعددة','<div class="qtwo"><div><label>اسم الهدف</label><input id="qGoalName" placeholder="موبايل / سفرة"></div><div><label>المبلغ المطلوب</label><input id="qGoalTarget" type="number" min="1" placeholder="500000"></div></div><button class="big mt" id="qAddGoal">＋ أضف هدفاً</button><div id="qGoals"></div>')+
+box('💱 تحويل العملات','<p class="qmini">أدخل سعر الصرف يدوياً حسب السعر الذي تريد اعتماده.</p><div class="qtwo"><div><label>المبلغ</label><input id="qFxAmount" type="number" value="1"></div><div><label>سعر الصرف إلى عملة الأساس</label><input id="qFxRate" type="number" value="1" step="any"></div></div><label>اسم العملة</label><input id="qFxName" placeholder="مثلاً USD إلى IQD"><p id="qFxResult" class="msg"></p><button class="qaction" id="qFxCalc">احسب التحويل</button>')+
+box('⏰ التذكير اليومي','<label>وقت التذكير المفضل</label><input id="qReminder" type="time" value="20:00"><button class="big mt" id="qNotify">فعّل إشعارات التذكير</button><p class="qmini">تعمل الإشعارات عند سماح المتصفح، وقد لا تصل إذا كان التطبيق مغلقاً دون خدمة إشعارات خلفية.</p>')+
+box('👨‍👩‍👧‍👦 القاصة العائلية','<div class="qtwo"><div><label>اسم الفرد</label><input id="qMember" placeholder="الاسم"></div><div><label>المبلغ المساهم</label><input id="qMemberAmt" type="number" placeholder="10000"></div></div><button class="big mt" id="qAddMember">أضف مساهمة</button><div id="qFamily"></div><p class="qmini">هذه نسخة محلية على هذا الجهاز؛ مشاركة البيانات بين أفراد العائلة تحتاج قاعدة بيانات أو حسابات مشتركة.</p>')+
+box('📊 إحصائيات التوفير','<canvas class="qchart" id="qChart" width="600" height="240"></canvas><p class="qmini" id="qChartText"></p>')+
+box('🕌 قاصة الصدقة','<div class="qtwo"><div><label>نسبة الصدقة ٪</label><input id="qCharityPct" type="number" min="0" max="100" value="0"></div><div><label>إجمالي الصدقة</label><input id="qCharityTotal" readonly></div></div><p class="qmini">النسبة تُحسب من كل إيداع جديد تسجله من زر الإضافة أدناه.</p><button class="qaction" id="qCharitySave">حفظ النسبة</button>')+
+box('🎁 إنجازات وأشكال القنينة','<p>🌱 أول توفير　🔥 3 مرات　⚡ 7 مرات　👑 30 مرة　💎 100 مرة</p><p class="qmini">كلما تقدمت، افتح شكلاً جديداً للقنينة. المزيد من الأشكال يمكن إضافته لاحقاً.</p><div class="qtwo"><button class="qaction" id="qJarClassic">🏺 كلاسيكية</button><button class="qaction" id="qJarGold">✨ ذهبية</button></div>')+
+box('🧠 تحدي صديقك الذكي','<p id="qFriendChallenge">تحديك: وفر مبلغاً صغيراً اليوم، حتى لو كان بسيطاً!</p><button class="qaction" id="qNewChallenge">تحدٍ جديد 🔄</button>')+
+box('📸 شارك إنجازك','<div class="qshare" id="qShareCard">🏺 قاصتي<strong id="qShareTotal">رحلتك بدأت!</strong><span>خطوة اليوم، حلم بكرة ✨</span></div><button class="big mt" id="qShare">أنشئ صورة للمشاركة</button>');
+document.getElementById('app').appendChild(extra);
+function drawWeeks(){
+ const w=$q('qWeeks');w.innerHTML='';
+ for(let i=1;i<=52;i++){let s=document.createElement('span');s.textContent=i;s.className=(data.weekDone||[]).includes(i)?'on':'';s.title='الأسبوع '+i;w.appendChild(s)}
+ $q('qWeekly').value=data.weekly;$q('qWeek').value=data.weekIndex||1;
+ const total=(data.weekDone||[]).reduce((s,i)=>s+data.weekly*i,0);
+ $q('qWeekTotal').textContent='الأسابيع المكتملة: '+(data.weekDone||[]).length+' / 52';
+}
+function drawGoals(){
+ const el=$q('qGoals');el.innerHTML='';
+ data.goals.forEach((g,i)=>{let pct=Math.min(100,Math.round(g.saved/g.target*100));let d=document.createElement('div');d.className='qgoal';d.innerHTML='<b>'+esc(g.name)+'</b><div class="row"><span>'+fmt(g.saved)+' / '+fmt(g.target)+'</span><b>'+pct+'%</b></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="qtwo"><input type="number" min="1" placeholder="أضف مبلغاً" id="qDep'+i+'"><button class="qaction" data-dep="'+i+'">إيداع</button></div>';el.appendChild(d)});
+ el.querySelectorAll('[data-dep]').forEach(b=>b.onclick=()=>{let i=+b.dataset.dep,v=+$q('qDep'+i).value;if(v>0){data.goals[i].saved+=v;save();drawGoals()}});
+}
+function drawFamily(){let el=$q('qFamily');el.innerHTML='';let total=0;data.family.forEach(m=>{total+=m.amount;let d=document.createElement('div');d.className='row';d.innerHTML='<span>'+esc(m.name)+'</span><b>'+fmt(m.amount)+'</b>';el.appendChild(d)});let t=document.createElement('p');t.className='msg';t.textContent='مجموع العائلة: '+fmt(total);el.appendChild(t)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function chart(){
+ const c=$q('qChart'),ctx=c.getContext('2d');let tx=[];try{let base=JSON.parse(localStorage.getItem('qassa-v3')||'{}');tx=base.acc&&base.acc[base.cur]?base.acc[base.cur].tx||[]:[]}catch(e){}ctx.clearRect(0,0,c.width,c.height);
+ const vals=Array.from({length:6},(_,i)=>{let d=new Date();d.setMonth(d.getMonth()-5+i);return tx.filter(x=>{let z=new Date(x.d);return z.getFullYear()===d.getFullYear()&&z.getMonth()===d.getMonth()}).reduce((s,x)=>s+x.a,0)});
+ let max=Math.max(1,...vals);ctx.strokeStyle='#0e6b5c';ctx.lineWidth=5;ctx.beginPath();vals.forEach((v,i)=>{let x=35+i*105,y=205-v/max*165;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+ vals.forEach((v,i)=>{let x=35+i*105,y=205-v/max*165;ctx.fillStyle='#b8861b';ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();ctx.fillStyle=getComputedStyle(document.body).color;ctx.font='14px sans-serif';ctx.fillText(fmt(v),x-20,Math.max(15,y-12))});
+ $q('qChartText').textContent='الرسم يوضح مجموع الإيداعات في آخر 6 أشهر.';
+}
+$q('qWeekly').onchange=e=>{data.weekly=Math.max(0,+e.target.value);save();drawWeeks()};
+$q('qWeekDone').onclick=()=>{let n=Math.max(1,Math.min(52,+$q('qWeek').value||1));data.weekDone=data.weekDone||[];if(!data.weekDone.includes(n))data.weekDone.push(n);data.weekIndex=Math.min(52,n+1);save();drawWeeks();notice('أحسنت! تم تسجيل إنجاز الأسبوع '+n+' 🎉')};
+$q('qAddGoal').onclick=()=>{let name=$q('qGoalName').value.trim(),target=+$q('qGoalTarget').value;if(!name||target<=0)return notice('اكتب اسم الهدف ومبلغه');data.goals.push({name,target,saved:0});save();$q('qGoalName').value='';$q('qGoalTarget').value='';drawGoals()};
+$q('qFxCalc').onclick=()=>{$q('qFxResult').textContent=fmt(+$q('qFxAmount').value*+$q('qFxRate').value)+' — '+($q('qFxName').value||'العملة الأساسية')};
+$q('qAddMember').onclick=()=>{let name=$q('qMember').value.trim(),amount=+$q('qMemberAmt').value;if(!name||amount<=0)return;data.family.push({name,amount});save();drawFamily();$q('qMember').value='';$q('qMemberAmt').value=''};
+$q('qCharityPct').value=data.charityPct;$q('qCharityTotal').value=fmt(data.charity);
+$q('qCharitySave').onclick=()=>{data.charityPct=Math.max(0,Math.min(100,+$q('qCharityPct').value));save();notice('تم حفظ نسبة الصدقة')};
+$q('qNotify').onclick=async()=>{if(!('Notification'in window))return notice('المتصفح لا يدعم الإشعارات');let p=await Notification.requestPermission();if(p==='granted'){new Notification('قاصتي 🏺',{body:'لا تنسَ إضافة مبلغ التوفير اليوم!'});notice('تم السماح بالإشعارات. افتح التطبيق يومياً لتذكيرك.')}else notice('لم يتم السماح بالإشعارات')};
+$q('qJarClassic').onclick=()=>document.documentElement.style.setProperty('--brand','#0E6B5C');
+$q('qJarGold').onclick=()=>document.documentElement.style.setProperty('--brand','#B8861B');
+$q('qNewChallenge').onclick=()=>{$q('qFriendChallenge').textContent=['تحديك: وفر اليوم مبلغاً يعادل ثمن وجبة خفيفة.','تحديك: لا تصرف على شيء غير ضروري اليوم، وضع المبلغ في القاصة.','تحديك: أضف مبلغاً إضافياً صغيراً إلى هدفك.','تحديك: راجع هدفك وقرّب نفسك منه بخطوة!'][Math.floor(Math.random()*4)]};
+$q('qShareTotal').textContent='أنا أوفّر لأحقق هدفي!';
+$q('qShare').onclick=async()=>{let card=$q('qShareCard');let c=document.createElement('canvas');c.width=900;c.height=500;let x=c.getContext('2d');let g=x.createLinearGradient(0,0,900,500);g.addColorStop(0,'#0e6b5c');g.addColorStop(1,'#163d49');x.fillStyle=g;x.fillRect(0,0,900,500);x.fillStyle='white';x.textAlign='center';x.font='bold 64px sans-serif';x.fillText('🏺 قاصتي',450,150);x.font='bold 42px sans-serif';x.fillText($q('qShareTotal').textContent,450,270);x.font='32px sans-serif';x.fillText('خطوة اليوم، حلم بكرة ✨',450,370);let a=document.createElement('a');a.download='qassati-achievement.png';a.href=c.toDataURL('image/png');a.click()};
+drawWeeks();drawGoals();drawFamily();chart();
+function currentSavings(){try{let base=JSON.parse(localStorage.getItem('qassa-v3')||'{}');let a=base.acc&&base.acc[base.cur];return {total:a?(a.tx||[]).reduce((n,x)=>n+(+x.a||0),0):0,currency:base.cur||'IQD'}}catch(e){return {total:0,currency:'IQD'}}}
+let lastTotal=currentSavings().total;
+$q('planDep').addEventListener('click',()=>{let now=currentSavings(),delta=Math.max(0,now.total-lastTotal);lastTotal=now.total;if(delta>0&&data.charityPct>0){data.charity+=delta*data.charityPct/100;save();$q('qCharityTotal').value=fmt(data.charity)}$q('qShareTotal').textContent='وفّرت '+fmt(now.total)+' '+now.currency;chart()});
+$q('qWeekDone').addEventListener('click',()=>{let completed=data.weekDone||[];let savedPlan=completed.reduce((n,i)=>n+data.weekly*i,0);$q('qWeekTotal').textContent='المجموع المخطط عند إكمال الأسابيع: '+fmt(savedPlan)+' — الأسبوع القادم: '+fmt(data.weekly*Math.min(52,(data.weekIndex||1)))});
+
+})();
+</script>
+
+</body>
+</html>
